@@ -39,11 +39,11 @@ El orden de los middlewares en `Program.cs` es estrictamente secuencial:
 
 ---
 
-## PARTE 2: PAQUETES NUGET EN POWERSHELL (.NET 10)
+## PARTE 2: PAQUETES NUGET EN BASH (.NET 10)
 
 Ejecutá estos comandos desde la raíz de tu solución:
 
-```powershell
+```bash
 # 1. Soporte de autenticación JWT Bearer (.NET 10 — fijando 10.0.15 para no bajar la versión de .NET 11)
 dotnet add src/ECommerce.WebApi package Microsoft.AspNetCore.Authentication.JwtBearer --version 10.0.15
 

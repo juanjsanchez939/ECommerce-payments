@@ -100,11 +100,11 @@ ECommerce/
 
 ---
 
-### 3. Comandos CLI para Crear la Estructura en PowerShell (.NET 10)
+### 3. Comandos CLI para Crear la Estructura en Linux / Bash (.NET 10)
 
-Ejecutá estos comandos en tu terminal PowerShell posicionada en la raíz del proyecto para crear la solución y los 4 proyectos apuntando automáticamente a `net10.0`:
+Ejecutá estos comandos en tu terminal (Bash / Zsh) posicionada en la raíz del proyecto para crear la solución y los 4 proyectos apuntando automáticamente a `net10.0`:
 
-```powershell
+```bash
 # 1. Verificar que tenés el SDK de .NET 10 activo
 dotnet --version
 
@@ -133,7 +133,7 @@ dotnet add src/ECommerce.WebApi reference src/ECommerce.Application
 dotnet add src/ECommerce.WebApi reference src/ECommerce.Infrastructure
 
 # 6. Borrar los archivos vacíos Class1.cs que crea la plantilla por defecto
-Remove-Item src/ECommerce.Domain/Class1.cs, src/ECommerce.Application/Class1.cs, src/ECommerce.Infrastructure/Class1.cs -Force
+rm -f src/ECommerce.Domain/Class1.cs src/ECommerce.Application/Class1.cs src/ECommerce.Infrastructure/Class1.cs
 
 # 7. Verificar que la solución compila limpia
 dotnet build

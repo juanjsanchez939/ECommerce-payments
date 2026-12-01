@@ -8,7 +8,7 @@
 
 ## 🗺️ Mapa Completo de Estudio por Unidad (Orden 01 a 07)
 
-Cada carpeta de documentación corresponde a una fase de desarrollo y contiene **un único documento maestro** con la teoría esencial para exámenes, los comandos PowerShell para `.NET 10`, el mapa de archivos a crear y el código C# listo para implementar:
+Cada carpeta de documentación corresponde a una fase de desarrollo y contiene **un único documento maestro** con la teoría esencial para exámenes, los comandos CLI (Bash) para `.NET 10`, el mapa de archivos a crear y el código C# listo para implementar:
 
 ```text
 backend/
@@ -117,13 +117,13 @@ src/
 
 | N° | Carpeta | Documento Maestro | Lo que explica y contiene |
 | :---: | :--- | :--- | :--- |
-| **01** | `01_Fundamentos_y_Arquitectura/` | [01_Fundamentos_y_Clean_Architecture.md](file:///c:/Users/juan-dev/Desktop/backend/docs/01_Fundamentos_y_Arquitectura/01_Fundamentos_y_Clean_Architecture.md) | **SOLID**, Clean Architecture y comandos PowerShell para crear la solución `ECommerce.slnx` en **.NET 10**. |
-| **02** | `02_Capa_Dominio/` | [02_Capa_Dominio_y_Modelado_Ecommerce.md](file:///c:/Users/juan-dev/Desktop/backend/docs/02_Capa_Dominio/02_Capa_Dominio_y_Modelado_Ecommerce.md) | **Entidades vs Value Objects**, **Modelo Rico** y código de `Product`, `Cart`, `Order` y `Address` en `src/ECommerce.Domain/`. |
-| **03** | `03_Capa_Aplicacion/` | [03_Capa_Aplicacion_CQRS_y_MediatR.md](file:///c:/Users/juan-dev/Desktop/backend/docs/03_Capa_Aplicacion/03_Capa_Aplicacion_CQRS_y_MediatR.md) | **CQRS**, **MediatR (12.4.1)**, `DependencyInjection.cs`, DTOs, catálogo paginado y `TransactionBehavior` en `src/ECommerce.Application/`. |
-| **04** | `04_Infraestructura_y_Persistencia/` | [04_Infraestructura_EFCore_y_Migraciones.md](file:///c:/Users/juan-dev/Desktop/backend/docs/04_Infraestructura_y_Persistencia/04_Infraestructura_EFCore_y_Migraciones.md) | **EF Core 10**, Fluent API, `ApplicationDbContext`, migraciones Code-First, `UnitOfWork`, repositorios y concurrencia en `src/ECommerce.Infrastructure/`. |
-| **05** | `05_ManejoErrores_y_Validaciones/` | [05_Manejo_Errores_y_Validaciones.md](file:///c:/Users/juan-dev/Desktop/backend/docs/05_ManejoErrores_y_Validaciones/05_Manejo_Errores_y_Validaciones.md) | `IExceptionHandler`, estándar **RFC 7807 (`ProblemDetails`)** y validadores automáticos con **FluentValidation**. |
-| **06** | `06_WebAPI_y_Endpoints/` | [06_WebAPI_Controllers_y_CORS.md](file:///c:/Users/juan-dev/Desktop/backend/docs/06_WebAPI_y_Endpoints/06_WebAPI_Controllers_y_CORS.md) | **Controllers vs Minimal APIs**, Inyección de Dependencias, `Program.cs`, CORS y **OpenAPI + Scalar / Swagger UI** de **.NET 10** en `src/ECommerce.WebApi/`. |
-| **07** | `07_Seguridad_y_JWT/` | [07_Seguridad_Autenticacion_y_JWT.md](file:///c:/Users/juan-dev/Desktop/backend/docs/07_Seguridad_y_JWT/07_Seguridad_Autenticacion_y_JWT.md) | **Autenticación vs Autorización**, JWT, hasheo con **BCrypt**, `User Secrets` y validación de pertenencia. |
+| **01** | `01_Fundamentos_y_Arquitectura/` | [01_Fundamentos_y_Clean_Architecture.md](./01_Fundamentos_y_Arquitectura/01_Fundamentos_y_Clean_Architecture.md) | **SOLID**, Clean Architecture y comandos CLI (Bash) para crear la solución `ECommerce.slnx` en **.NET 10**. |
+| **02** | `02_Capa_Dominio/` | [02_Capa_Dominio_y_Modelado_Ecommerce.md](./02_Capa_Dominio/02_Capa_Dominio_y_Modelado_Ecommerce.md) | **Entidades vs Value Objects**, **Modelo Rico** y código de `Product`, `Cart`, `Order` y `Address` en `src/ECommerce.Domain/`. |
+| **03** | `03_Capa_Aplicacion/` | [03_Capa_Aplicacion_CQRS_y_MediatR.md](./03_Capa_Aplicacion/03_Capa_Aplicacion_CQRS_y_MediatR.md) | **CQRS**, **MediatR (12.4.1)**, `DependencyInjection.cs`, DTOs, catálogo paginado y `TransactionBehavior` en `src/ECommerce.Application/`. |
+| **04** | `04_Infraestructura_y_Persistencia/` | [04_Infraestructura_EFCore_y_Migraciones.md](./04_Infraestructura_y_Persistencia/04_Infraestructura_EFCore_y_Migraciones.md) | **EF Core 10**, Fluent API, `ApplicationDbContext`, migraciones Code-First, `UnitOfWork`, repositorios y concurrencia en `src/ECommerce.Infrastructure/`. |
+| **05** | `05_ManejoErrores_y_Validaciones/` | [05_Manejo_Errores_y_Validaciones.md](./05_ManejoErrores_y_Validaciones/05_Manejo_Errores_y_Validaciones.md) | `IExceptionHandler`, estándar **RFC 7807 (`ProblemDetails`)** y validadores automáticos con **FluentValidation**. |
+| **06** | `06_WebAPI_y_Endpoints/` | [06_WebAPI_Controllers_y_CORS.md](./06_WebAPI_y_Endpoints/06_WebAPI_Controllers_y_CORS.md) | **Controllers vs Minimal APIs**, Inyección de Dependencias, `Program.cs`, CORS y **OpenAPI + Scalar / Swagger UI** de **.NET 10** en `src/ECommerce.WebApi/`. |
+| **07** | `07_Seguridad_y_JWT/` | [07_Seguridad_Autenticacion_y_JWT.md](./07_Seguridad_y_JWT/07_Seguridad_Autenticacion_y_JWT.md) | **Autenticación vs Autorización**, JWT, hasheo con **BCrypt**, `User Secrets` y validación de pertenencia. |
 
 ---
 
@@ -155,5 +155,5 @@ Todos estos paquetes fueron verificados contra NuGet para evitar errores `NU1202
 1. **Seguí el orden 01 al 07:** Cada fase se apoya sobre la anterior sin dependencias circulares.
 2. **Dentro de cada archivo:**
    * La **Parte 1** te da las definiciones formales para aprobar parciales y finales.
-   * Los comandos de PowerShell instalan todos los paquetes NuGet necesarios para **.NET 10**.
+   * Los comandos de terminal (Bash) instalan todos los paquetes NuGet necesarios para **.NET 10**.
    * Cada bloque de código indica la **ruta exacta** del archivo a crear o editar.

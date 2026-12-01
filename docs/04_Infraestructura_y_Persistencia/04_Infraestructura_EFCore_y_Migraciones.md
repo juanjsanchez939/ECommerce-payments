@@ -50,16 +50,21 @@ src/
 
 ---
 
-## PARTE 3: COMANDOS CLI EN POWERSHELL (.NET 10)
+## PARTE 3: COMANDOS CLI EN BASH (.NET 10)
 
-```powershell
+```bash
 # 1. Instalar o actualizar la herramienta global dotnet-ef para .NET 10 (fijando versión 10.x)
 dotnet tool install --global dotnet-ef --version 10.0.15
 # Si ya la tenías instalada: dotnet tool update --global dotnet-ef --version 10.0.15
 
+# Nota en Linux: si tu terminal dice que 'dotnet ef' no se encuentra, agregá las herramientas globales al PATH:
+# export PATH="$PATH:$HOME/.dotnet/tools"
+
 # 2. Instalar paquetes de EF Core 10 en Infrastructure (con --version 10.0.15 para evitar que NuGet baje EF Core 11)
 dotnet add src/ECommerce.Infrastructure package Microsoft.EntityFrameworkCore --version 10.0.15
-dotnet add src/ECommerce.Infrastructure package Microsoft.EntityFrameworkCore.SqlServer --version 10.0.15   # O Microsoft.EntityFrameworkCore.Sqlite --version 10.0.15
+dotnet add src/ECommerce.Infrastructure package Microsoft.EntityFrameworkCore.Sqlite --version 10.0.15      # Recomendado en Linux (cero configuración)
+# O si usás SQL Server en Docker:
+# dotnet add src/ECommerce.Infrastructure package Microsoft.EntityFrameworkCore.SqlServer --version 10.0.15
 dotnet add src/ECommerce.Infrastructure package Microsoft.EntityFrameworkCore.Tools --version 10.0.15
 dotnet add src/ECommerce.Infrastructure package Microsoft.Extensions.Configuration.Abstractions --version 10.0.15
 
@@ -70,19 +75,27 @@ dotnet add src/ECommerce.WebApi package Microsoft.EntityFrameworkCore.Design --v
 ### Configuración de Connection String (`src/ECommerce.WebApi/appsettings.json`)
 Antes de crear o aplicar migraciones, agregá la sección `ConnectionStrings` en `src/ECommerce.WebApi/appsettings.json`:
 
+* **Opción A — SQLite (nativo y directo en Linux, recomendado para desarrollo local):**
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=ECommerceDb;Trusted_Connection=True;TrustServerCertificate=True;"
+    "DefaultConnection": "Data Source=ecommerce.db"
   }
 }
 ```
-*(Si usás **SQLite** en lugar de SQL Server, usá `"DefaultConnection": "Data Source=ecommerce.db"`).*
+* **Opción B — SQL Server (en Linux se ejecuta mediante contenedor Docker, ya que `LocalDB` es exclusivo de Windows):**
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=localhost,1433;Database=ECommerceDb;User Id=sa;Password=TuPasswordSegura123!;TrustServerCertificate=True;"
+  }
+}
+```
 
-### Comandos de Migraciones (PowerShell)
+### Comandos de Migraciones (Bash)
 > ⚠️ **Importante:** Para que `dotnet ef` encuentre `ApplicationDbContext`, primero debés haber creado los archivos de la **Parte 4** y registrado `builder.Services.AddInfrastructureServices(builder.Configuration);` en `src/ECommerce.WebApi/Program.cs` (o ejecutar estos comandos al terminar la Unidad 06).
 
-```powershell
+```bash
 # 4. Crear una nueva migración (ejecutar desde la raíz de la solución)
 dotnet ef migrations add InitialCreate --project src/ECommerce.Infrastructure --startup-project src/ECommerce.WebApi
 

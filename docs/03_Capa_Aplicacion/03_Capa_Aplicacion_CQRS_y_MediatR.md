@@ -44,11 +44,11 @@ flowchart TD
 
 ---
 
-## PARTE 2: PAQUETES NUGET EN POWERSHELL (.NET 10)
+## PARTE 2: PAQUETES NUGET EN BASH (.NET 10)
 
 Ejecutá estos comandos desde la raíz de tu solución para instalar las dependencias de la capa `Application`:
 
-```powershell
+```bash
 # MediatR 12.4.1 (última versión 100% gratuita Apache 2.0, totalmente compatible con .NET 10)
 dotnet add src/ECommerce.Application package MediatR --version 12.4.1
 

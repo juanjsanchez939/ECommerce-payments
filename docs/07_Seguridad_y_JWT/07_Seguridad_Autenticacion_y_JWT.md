@@ -35,10 +35,10 @@ Un token JWT tiene 3 partes separadas por puntos (`header.payload.signature`):
 
 ---
 
-## PARTE 2: PAQUETES NUGET Y SECRETOS EN POWERSHELL (.NET 10)
+## PARTE 2: PAQUETES NUGET Y SECRETOS EN BASH (.NET 10)
 
 ### 1. Instalar paquetes de seguridad en `ECommerce.Infrastructure`
-```powershell
+```bash
 dotnet add src/ECommerce.Infrastructure package BCrypt.Net-Next
 dotnet add src/ECommerce.Infrastructure package System.IdentityModel.Tokens.Jwt
 ```
@@ -46,7 +46,7 @@ dotnet add src/ECommerce.Infrastructure package System.IdentityModel.Tokens.Jwt
 ### 2. Configurar `User Secrets` en Desarrollo Local
 Nunca guardes la clave del JWT en texto plano dentro de `appsettings.json` al subir código a GitHub:
 
-```powershell
+```bash
 cd src/ECommerce.WebApi
 
 # Inicializar secretos locales para desarrollo
@@ -60,11 +60,11 @@ dotnet user-secrets set "Jwt:Audience" "ECommerceFrontend"
 cd ../..
 ```
 
-**Para producción en servidor / contenedor:**
-```powershell
-$env:JWT__KEY = "EstaEsUnaClaveSuperSecretaParaFirmarJWTDeECommerce2026!"
-$env:JWT__ISSUER = "ECommerceApi"
-$env:JWT__AUDIENCE = "ECommerceFrontend"
+**Para producción en servidor / contenedor (Linux / Bash):**
+```bash
+export JWT__KEY="EstaEsUnaClaveSuperSecretaParaFirmarJWTDeECommerce2026!"
+export JWT__ISSUER="ECommerceApi"
+export JWT__AUDIENCE="ECommerceFrontend"
 ```
 
 ---
